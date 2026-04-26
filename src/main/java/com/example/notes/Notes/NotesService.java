@@ -1,9 +1,11 @@
 package com.example.notes.Notes;
+import com.example.notes.Auth.AuthRepository;
 import com.example.notes.Auth.dto.AuthResponse;
 import com.example.notes.Model.User;
 import com.example.notes.Notes.dto.NotesRequest;
 import com.example.notes.Notes.dto.NotesResponse;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -13,10 +15,14 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class NotesService {
 private final NotesRepository notesRepository;
+private final AuthRepository authRepository;
 
 public NotesResponse addNotes(NotesRequest request){
+    String username = SecurityContextHolder.getContext().getAuthentication().getName();
+    User user = authRepository.findByUsername(username)
+            .orElseThrow(() -> new RuntimeException("User not found"));
     Note notes = Note.builder()
-            .user(null)
+            .user(user)
             .title(request.getTitle())
             .content(request.getContent())
             .build();
@@ -41,7 +47,10 @@ public NotesResponse addNotes(NotesRequest request){
          Note note =  notesRepository.findById(id).orElseThrow(()-> new RuntimeException("notes doesnt found!"));
     return new NotesResponse(note);
     }
-    public List<NotesResponse> getAllNotes(User user){
+    public List<NotesResponse> getAllNotes(){
+        String username = SecurityContextHolder.getContext().getAuthentication().getName();
+        User user = authRepository.findByUsername(username)
+                .orElseThrow(() -> new RuntimeException("User not found"));
         return notesRepository.findByUser(user)
                 .stream()
                 .map(NotesResponse::new)

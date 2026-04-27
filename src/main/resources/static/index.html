@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noto</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Ionicons for beautiful simple icons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body class="app-layout">
+
+    <div class="app-container">
+        
+        <!-- Left Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand sidebar-brand">
+                <ion-icon name="planet-outline" class="brand-icon"></ion-icon>
+                <span>Noto</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active">
+                    <ion-icon name="home-outline"></ion-icon>
+                    <span>Home</span>
+                </a>
+                <a href="#" class="nav-item" id="profileBtn">
+                    <ion-icon name="person-circle-outline"></ion-icon>
+                    <span>Profile</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <ion-icon name="person-circle" class="user-avatar"></ion-icon>
+                    <span class="user-greeting" id="userGreeting">Loading...</span>
+                </div>
+                <button class="nav-item logout-btn" id="logoutBtn">
+                    <ion-icon name="log-out-outline"></ion-icon>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Feed Column -->
+        <main class="feed-container">
+            
+            <!-- Sticky Header with Search -->
+            <header class="feed-header">
+                <h2>Home</h2>
+                <div class="search-bar">
+                    <ion-icon name="search-outline" class="search-icon"></ion-icon>
+                    <input type="text" id="searchInput" placeholder="Search notes..." autocomplete="off">
+                </div>
+            </header>
+
+            <!-- Compose / Add Note Section -->
+            <div class="compose-section">
+                <div class="compose-avatar">
+                    <ion-icon name="person-circle"></ion-icon>
+                </div>
+                <div class="compose-body">
+                    <form id="addNoteForm">
+                        <input type="text" id="noteTitle" class="compose-title" placeholder="Note Title" required autocomplete="off">
+                        <textarea id="noteContent" class="compose-content" placeholder="What's on your mind?" required></textarea>
+                        <div class="compose-actions">
+                            <button type="submit" class="btn btn-primary btn-pill" id="addNoteBtn">
+                                <span class="btn-text">Post Note</span>
+                                <div class="loader"></div>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="feed-divider"></div>
+
+            <!-- Notes List / Feed -->
+            <div class="notes-feed" id="notesGrid">
+                <!-- Notes will be injected here -->
+            </div>
+        </main>
+        
+        <!-- Optional Right Sidebar (Hidden on smaller screens, can be used later) -->
+        <aside class="right-sidebar">
+            <!-- Space for trends or widgets -->
+        </aside>
+
+    </div>
+
+    <!-- Edit Modal -->
+    <div class="modal-overlay" id="editModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Note</h3>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <form id="editNoteForm">
+                <input type="hidden" id="editNoteId">
+                <div class="form-group">
+                    <input type="text" id="editNoteTitle" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="editNoteContent" class="form-control" style="min-height: 150px; resize: vertical;" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-pill" id="updateNoteBtn">
+                    <span class="btn-text">Update Note</span>
+                    <div class="loader"></div>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
